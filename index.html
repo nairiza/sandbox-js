@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>algo-sandbox-js | Laboratorio Offline de Algoritmos</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/bars.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="glass-panel app-header">
+      <div>
+        <h1>algo-sandbox-js</h1>
+        <p class="subtitle">Visualizador educativo offline de ordenamiento y búsqueda</p>
+      </div>
+      <div class="header-badges">
+        <span class="badge">100% Offline</span>
+        <span class="badge badge-accent">Vanilla JS</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <aside class="glass-panel controls-panel" aria-label="Panel de control">
+        <h2>Configuración</h2>
+
+        <div class="control-group">
+          <label for="algoSelect">Algoritmo</label>
+          <select id="algoSelect">
+            <optgroup label="Ordenamiento">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </optgroup>
+            <optgroup label="Búsqueda">
+              <option value="linear">Búsqueda Lineal</option>
+              <option value="binary">Búsqueda Binaria</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="presetSelect">Distribución inicial</label>
+          <select id="presetSelect">
+            <option value="random">Aleatorio</option>
+            <option value="nearly">Casi ordenado</option>
+            <option value="reversed">Invertido</option>
+            <option value="fewUnique">Pocos valores únicos</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="sizeRange">Tamaño del arreglo</label>
+            <span id="sizeValue" class="mono">24</span>
+          </div>
+          <input id="sizeRange" type="range" min="5" max="60" value="24" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="speedRange">Velocidad</label>
+            <span id="speedValue" class="mono">65%</span>
+          </div>
+          <input id="speedRange" type="range" min="1" max="100" value="65" />
+        </div>
+
+        <div class="control-group hidden" id="targetGroup">
+          <label for="targetInput">Valor a buscar (1–999)</label>
+          <input id="targetInput" type="number" min="1" max="999" placeholder="Ej. 42" />
+        </div>
+
+        <div class="control-group">
+          <label for="customInput">Arreglo personalizado (opcional)</label>
+          <div class="inline-input">
+            <input id="customInput" type="text" placeholder="Ej: 45, 12, 88, 7, 31" />
+            <button id="applyCustomBtn" type="button" class="btn btn-secondary">Cargar</button>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="soundToggle">
+          <input id="soundToggle" type="checkbox" />
+          <span>Sonido de frecuencias (Web Audio)</span>
+        </label>
+
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+        <div class="actions-grid">
+          <button id="playPauseBtn" type="button" class="btn btn-primary">Iniciar</button>
+          <button id="stepBtn" type="button" class="btn btn-secondary">Paso</button>
+          <button id="resetBtn" type="button" class="btn btn-secondary">Reiniciar</button>
+          <button id="generateBtn" type="button" class="btn btn-secondary">Nuevo</button>
+        </div>
+      </aside>
+
+      <section class="workspace-col">
+        <div class="glass-panel stage-panel">
+          <div class="stage-top">
+            <p id="statusText" class="status-text">Listo para iniciar. Pulsa Iniciar o Espacio.</p>
+            <div class="legend" aria-label="Leyenda de colores">
+              <span><i class="dot dot-compare"></i>Comparando</span>
+              <span><i class="dot dot-swap"></i>Cambio</span>
+              <span><i class="dot dot-pivot"></i>Pivote</span>
+              <span><i class="dot dot-sorted"></i>Ordenado / Hallado</span>
+            </div>
+          </div>
+
+          <div id="stage" class="bars-stage" aria-live="polite"></div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Comparaciones</span>
+              <strong id="statComparisons" class="mono">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Cambios / Escrituras</span>
+              <strong id="statSwaps" class="mono">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Pasos</span>
+              <strong id="statSteps" class="mono">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Tiempo (ms)</span>
+              <strong id="statTime" class="mono">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="glass-panel info-panel">
+            <h2 id="metaName">Bubble Sort</h2>
+            <p id="metaDesc" class="meta-desc"></p>
+            <div class="complexity-grid">
+              <div><span>Mejor</span><strong id="metaBest" class="mono">O(n)</strong></div>
+              <div><span>Promedio</span><strong id="metaAvg" class="mono">O(n²)</strong></div>
+              <div><span>Peor</span><strong id="metaWorst" class="mono">O(n²)</strong></div>
+              <div><span>Espacio</span><strong id="metaSpace" class="mono">O(1)</strong></div>
+            </div>
+          </article>
+
+          <article class="glass-panel history-panel">
+            <div class="panel-header">
+              <h2>Historial reciente</h2>
+              <button id="clearHistoryBtn" type="button" class="btn-link">Limpiar</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/algorithms/bubble.js"></script>
+  <script src="js/algorithms/selection.js"></script>
+  <script src="js/algorithms/insertion.js"></script>
+  <script src="js/algorithms/merge.js"></script>
+  <script src="js/algorithms/quick.js"></script>
+  <script src="js/algorithms/search.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
