@@ -1,0 +1,23 @@
+﻿:root {
+  --bg-deep: #0f1320;
+  --bg-mid: #171d31;
+  --glass-bg: rgba(25, 32, 54, 0.62);
+  --glass-border: rgba(169, 186, 224, 0.2);
+  --glass-highlight: rgba(212, 198, 255, 0.14);
+
+  --text-main: #edf1fb;
+  --text-muted: #a6b2cf;
+
+  --accent-blue: #9bb8e8;
+  --accent-purple: #b8a1f5;
+  --accent-mint: #8de4c4;
+  --accent-amber: #f5c97b;
+  --accent-rose: #f38ba8;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-glass: 0 18px 40px rgba(5, 8, 18, 0.45);
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
+}
